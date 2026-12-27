@@ -52,24 +52,30 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build
 
-      - name: Package unsigned apps
+      - name: Package unsigned IPAs
         run: |
           set -euxo pipefail
-          mkdir -p out
-          cd build/Terminus/Build/Products/Release-iphoneos
-          zip -qry "$GITHUB_WORKSPACE/out/Terminus-unsigned.zip" Terminus.app
-          cd "$GITHUB_WORKSPACE/build/Demo/Build/Products/Release-iphoneos"
-          zip -qry "$GITHUB_WORKSPACE/out/Demo-unsigned.zip" Demo.app
-          ls -la "$GITHUB_WORKSPACE/out"
+          mkdir -p out/terminus/Payload out/demo/Payload
+          ditto build/Terminus/Build/Products/Release-iphoneos/Terminus.app out/terminus/Payload/Terminus.app
+          ditto build/Demo/Build/Products/Release-iphoneos/Demo.app out/demo/Payload/Demo.app
+          (
+            cd out/terminus
+            zip -qry "$GITHUB_WORKSPACE/out/Terminus-unsigned.ipa" Payload
+          )
+          (
+            cd out/demo
+            zip -qry "$GITHUB_WORKSPACE/out/Demo-unsigned.ipa" Payload
+          )
+          ls -lh out/*.ipa
 
-      - name: Upload Terminus artifact
+      - name: Upload Terminus IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Terminus-unsigned
-          path: out/Terminus-unsigned.zip
+          name: Terminus-unsigned-ipa
+          path: out/Terminus-unsigned.ipa
 
-      - name: Upload Demo artifact
+      - name: Upload Demo IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Demo-unsigned
-          path: out/Demo-unsigned.zip
+          name: Demo-unsigned-ipa
+          path: out/Demo-unsigned.ipa
