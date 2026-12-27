@@ -21,8 +21,13 @@ Terminus has been tested on these device/build pairs:
 | iPhone 11 Pro (`iPhone12,3`) | 27.2.1 | `24B156` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.0.1 | `24A446` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.2.1 | `24B156` |
+| iPhone 14 Pro (`iPhone15,2`)* | 27.2.1 | `24B156` |
+| iPhone 14 Pro (`iPhone15,2`) | 27.2 | `24B119` |
 | iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
 | iPhone Duo (`iPhone19,4`) | 27.1 | `24A94425` |
+
+\* Profile derived and cross-checked (offsets-verified) from the shared 24B156
+kernelcache; on-device validation on an `iPhone15,2` / `24B156` is still pending.
 
 Bringing up a target means deriving its kernel addresses, scratch and copyout
 layout, ANE subtype and plane geometry, then adapting native HWX carriers and
